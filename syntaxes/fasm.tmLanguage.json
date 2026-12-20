@@ -1,0 +1,397 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "FASM",
+  "scopeName": "source.fasm",
+  "fileTypes": [
+    "asm",
+    "inc",
+    "ash",
+    "fasm"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#include-directive"
+    },
+    {
+      "include": "#macro-definition"
+    },
+    {
+      "include": "#struc-definition"
+    },
+    {
+      "include": "#struct-macro"
+    },
+    {
+      "include": "#format-directive"
+    },
+    {
+      "include": "#section-directive"
+    },
+    {
+      "include": "#define-directive"
+    },
+    {
+      "include": "#equate"
+    },
+    {
+      "include": "#assignment"
+    },
+    {
+      "include": "#label-definition"
+    },
+    {
+      "include": "#data-label"
+    },
+    {
+      "include": "#label-directive"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#line-continuation"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#special-symbols"
+    },
+    {
+      "include": "#anonymous-labels"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#storage"
+    },
+    {
+      "include": "#sizes"
+    },
+    {
+      "include": "#registers"
+    },
+    {
+      "include": "#instructions"
+    },
+    {
+      "include": "#operator-words"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": ";.*$",
+      "name": "comment.line.semicolon.fasm"
+    },
+    "include-directive": {
+      "match": "(?i)^\\s*(include)\\s+((['\\\"]).*?\\3)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.include.fasm"
+        },
+        "2": {
+          "name": "string.quoted.other.include.fasm"
+        }
+      }
+    },
+    "macro-definition": {
+      "begin": "(?i)^\\s*(macro)\\s+([^\\s{}\\[\\],;'\\\"]+)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.preprocessor.fasm"
+        },
+        "2": {
+          "name": "entity.name.function.macro.fasm"
+        }
+      },
+      "end": "(?=[{;]|$)",
+      "patterns": [
+        {
+          "match": "\\*",
+          "name": "keyword.operator.required.fasm"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.definition.group.fasm"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.fasm"
+        },
+        {
+          "match": ":[^,\\[\\]{;]*",
+          "name": "constant.other.default-value.fasm"
+        },
+        {
+          "match": "[A-Za-z_.?@][\\w.?@$!]*",
+          "name": "variable.parameter.fasm"
+        }
+      ]
+    },
+    "struc-definition": {
+      "begin": "(?i)^\\s*(struc)\\s+([^\\s{}\\[\\],;'\\\"]+)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.preprocessor.fasm"
+        },
+        "2": {
+          "name": "entity.name.type.struct.fasm"
+        }
+      },
+      "end": "(?=[{;]|$)",
+      "patterns": [
+        {
+          "match": "\\*",
+          "name": "keyword.operator.required.fasm"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.definition.group.fasm"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.fasm"
+        },
+        {
+          "match": ":[^,\\[\\]{;]*",
+          "name": "constant.other.default-value.fasm"
+        },
+        {
+          "match": "[A-Za-z_.?@][\\w.?@$!]*",
+          "name": "variable.parameter.fasm"
+        }
+      ]
+    },
+    "struct-macro": {
+      "comment": "'struct NAME' from fasm's MACRO\\STRUCT.INC; the word 'struct' itself is coloured by semantic tokens",
+      "match": "^\\s*struct\\s+([A-Za-z_.?@][\\w.?@$!]*)",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.struct.fasm"
+        }
+      }
+    },
+    "format-directive": {
+      "begin": "(?i)^\\s*(format)(?![\\w.?@$!])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.directive.fasm"
+        }
+      },
+      "end": "(?=;|$)",
+      "patterns": [
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "match": "(?i)(?<![\\w.?@$!])(?:PE64|PE|MZ|ELF64|ELF|COFF|MS64|MS|binary|console|GUI|DLL|WDM|native|EFIboot|EFIruntime|EFI|executable|large|NX|on|as|at)(?![\\w.?@$!])",
+          "name": "support.constant.format.fasm"
+        }
+      ]
+    },
+    "section-directive": {
+      "begin": "(?i)^\\s*(section|segment)(?![\\w.?@$!])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.directive.fasm"
+        }
+      },
+      "end": "(?=;|$)",
+      "patterns": [
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "match": "(?i)(?<![\\w.?@$!])(?:code|data|readable|writeable|writable|executable|shareable|discardable|notpageable|import|export|resource|fixups|align)(?![\\w.?@$!])",
+          "name": "support.constant.section-flag.fasm"
+        }
+      ]
+    },
+    "define-directive": {
+      "match": "(?i)^\\s*(define)\\s+([A-Za-z_.?@][\\w.?@$!]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.preprocessor.fasm"
+        },
+        "2": {
+          "name": "variable.other.constant.fasm"
+        }
+      }
+    },
+    "equate": {
+      "match": "^\\s*([A-Za-z_.?@][\\w.?@$!]*)\\s+((?i:equ|fix))(?![\\w.?@$!])",
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.fasm"
+        },
+        "2": {
+          "name": "keyword.control.directive.preprocessor.fasm"
+        }
+      }
+    },
+    "assignment": {
+      "match": "^\\s*([A-Za-z_.?@][\\w.?@$!]*)\\s*(=)(?!=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.fasm"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.fasm"
+        }
+      }
+    },
+    "label-definition": {
+      "match": "^\\s*([A-Za-z_.?@][\\w.?@$!]*)(:)",
+      "captures": {
+        "1": {
+          "name": "entity.name.label.fasm"
+        },
+        "2": {
+          "name": "punctuation.separator.label.fasm"
+        }
+      }
+    },
+    "data-label": {
+      "match": "(?i)^\\s*([A-Za-z_.?@][\\w.?@$!]*)(?=\\s+(?:d[bwudpfqt]|r[bwdpfqt]|file)(?![\\w.?@$!]))",
+      "captures": {
+        "1": {
+          "name": "entity.name.variable.fasm"
+        }
+      }
+    },
+    "label-directive": {
+      "match": "(?i)(?<![\\w.?@$!])(label)\\s+([A-Za-z_.?@][\\w.?@$!]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.directive.fasm"
+        },
+        "2": {
+          "name": "entity.name.label.fasm"
+        }
+      }
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "'",
+          "end": "'(?!')|$",
+          "name": "string.quoted.single.fasm",
+          "patterns": [
+            {
+              "match": "''",
+              "name": "constant.character.escape.fasm"
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\\\"(?!\\\")|$",
+          "name": "string.quoted.double.fasm",
+          "patterns": [
+            {
+              "match": "\"\"",
+              "name": "constant.character.escape.fasm"
+            }
+          ]
+        }
+      ]
+    },
+    "line-continuation": {
+      "match": "\\\\(?=\\s*(?:;.*)?$)",
+      "name": "constant.character.escape.line-continuation.fasm"
+    },
+    "numbers": {
+      "match": "(?i)(?<![\\w.?@$!])(?:0x[0-9a-f]+|\\$[0-9a-f]+|[0-9][0-9a-f]*h|[01]+b|[0-7]+[oq]|[0-9]+\\.[0-9]*(?:e[+-]?[0-9]+)?|[0-9]+e[+-]?[0-9]+|[0-9]+d?)(?![\\w.?@$!])",
+      "name": "constant.numeric.fasm"
+    },
+    "special-symbols": {
+      "comment": "$ = current address, $$ = section base, % / %% = rept counter / count, %t = timestamp",
+      "match": "(?i)(?<![\\w.?@$!])(?:\\$\\$|\\$|%%|%t|%)(?![\\w.?@$!])",
+      "name": "constant.language.fasm"
+    },
+    "anonymous-labels": {
+      "match": "(?i)(?<![\\w.?@$!])@[fbr](?![\\w.?@$!])",
+      "name": "variable.language.anonymous-label.fasm"
+    },
+    "directives": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w.?@$!])(?:include|equ|define|restore|macro|struc|purge|restruc|fix|rept|irpv|irps|irp|match|common|forward|reverse|local|postpone)(?![\\w.?@$!])",
+          "name": "keyword.control.directive.preprocessor.fasm"
+        },
+        {
+          "match": "(?i)(?<![\\w.?@$!])(?:if|else|end|while|repeat|break|times)(?![\\w.?@$!])",
+          "name": "keyword.control.fasm"
+        },
+        {
+          "match": "(?i)(?<![\\w.?@$!])(?:format|use16|use32|use64|org|section|segment|entry|stack|heap|virtual|load|store|align|display|err|assert|label|file|extrn|public|data)(?![\\w.?@$!])",
+          "name": "keyword.other.directive.fasm"
+        }
+      ]
+    },
+    "storage": {
+      "match": "(?i)(?<![\\w.?@$!])(?:d[bwudpfqt]|r[bwdpfqt]|dup)(?![\\w.?@$!])",
+      "name": "storage.type.fasm"
+    },
+    "sizes": {
+      "match": "(?i)(?<![\\w.?@$!])(?:byte|word|dword|fword|pword|qword|tbyte|tword|dqword|xword|qqword|yword|dqqword|zword|ptr|near|far|short)(?![\\w.?@$!])",
+      "name": "storage.modifier.size.fasm"
+    },
+    "registers": {
+      "match": "(?i)(?<![\\w.?@$!])(?:[re]?(?:ax|bx|cx|dx|si|di|sp|bp)|[abcd][hl]|(?:si|di|sp|bp)l|r(?:[89]|1[0-5])[bwdl]?|[c-gs]s|[cd]r(?:[0-9]|1[0-5])|tr[0-7]|st[0-7]?|mm[0-7]|[xyz]mm(?:[0-9]|[12][0-9]|3[01])|k[0-7]|[re]ip)(?![\\w.?@$!])",
+      "name": "variable.language.register.fasm"
+    },
+    "instructions": {
+      "match": "(?i)(?<![\\w.?@$!])(?:aaa|aad|aam|aas|adcx?|add|adox|and|andn|arpl|bextr|blsi|blsmsk|blsr|bound|bsf|bsr|bswap|btc?|btr|bts|bzhi|call|cbw|cdqe?|clac|clc|cld|clflush(?:opt)?|cli|clts|clwb|cmc|cmp|cmps[bwdq]?|cmpxchg(?:8b|16b)?|cpuid|cqo|crc32|cwde?|daa|das|dec|div|enter|hlt|idiv|imul|in|inc|ins[bwd]?|int[13o]?|invd|invlpg|iret[wdq]?|jmp|j(?:e|r)?cxz|lahf|lar|lds|lea|leave|les|lfence|lfs|lgdt|lgs|lidt|lldt|lmsw|lock|lods[bwdq]?|loopn?[ez]?|lsl|lss|ltr|lzcnt|mfence|monitor|mov|movbe|movs[bwdqx]?|movsxd|movzx|mul|mulx|mwait|neg|nop|not|or|out|outs[bwd]?|pause|pdep|pext|pop|popa[wd]?|popcnt|popf[wdq]?|prefetch(?:nta|t[012]|w)?|push|pusha[wd]?|pushf[wdq]?|pushw|pushd|rc[lr]|rdmsr|rdpmc|rdrand|rdseed|rdtscp?|rep|repn?[ez]|ret[nfwdq]?|ro[lr]|rorx|rsm|sahf|sal|salc|sar|sarx|sbb|scas[bwdq]?|sfence|sgdt|shl|shld|shlx|shr|shrd|shrx|sidt|sldt|smsw|stac|stc|std|sti|stos[bwdq]?|str|sub|swapgs|syscall|sysenter|sysexit|sysret|test|tzcnt|ud2|verr|verw|wait|wbinvd|wrmsr|xadd|xchg|xgetbv|xlatb?|xor|xrstor|xsave|xsetbv|jn?(?:[abcegloszp]|[abgl]e|pe|po)|cmovn?(?:[abcegloszp]|[abgl]e|pe|po)|setn?(?:[abcegloszp]|[abgl]e|pe|po)|fcmovn?(?:b|be|e|u)|f2xm1|fabs|fadd|faddp|fbld|fbstp|fchs|fn?clex|fcom|fcomp|fcompp|fcomip?|fucomip?|fcos|fdecstp|fdiv|fdivp|fdivr|fdivrp|ffree|fiadd|ficom|ficomp|fidiv|fidivr|fild|fimul|fincstp|fn?init|fist|fistp|fisttp|fisub|fisubr|fld|fld1|fldcw|fldenv|fldl2e|fldl2t|fldlg2|fldln2|fldpi|fldz|fmul|fmulp|fnop|fpatan|fprem1?|fptan|frndint|frstor|fn?save|fscale|fsin|fsincos|fsqrt|fst|fn?stcw|fn?stenv|fstp|fn?stsw|fsub|fsubp|fsubr|fsubrp|ftst|fucom|fucomp|fucompp|fwait|fxam|fxch|fxrstor|fxsave|fxtract|fyl2x|fyl2xp1|emms|femms|v?(?:add|sub|mul|div|min|max|sqrt|rcp|rsqrt|round|and|andn|or|xor|unpckh|unpckl|shuf|mova|movu|movnt|movh|movl|movhl|movlh|movmsk|blendv?|dp|addsub|hadd|hsub)(?:ps|pd|ss|sd)|v?mov(?:ss|sd)|v?cmp\\w*?(?:ps|pd|ss|sd)|v?u?comis[sd]|v?cvtt?(?:dq2pd|dq2ps|pd2dq|pd2pi|pd2ps|pi2pd|pi2ps|ps2dq|ps2pd|ps2pi|sd2si|sd2ss|si2sd|si2ss|ss2sd|ss2si)|v?p(?:add|sub)(?:[bwdq]|u?s[bw])|v?pcmp(?:eq|gt)[bwdq]|v?p(?:and|andn|or|xor)|v?ps(?:ll|rl|ra)[wdq]?|v?ps[lr]ldq|v?pmul(?:lw|hw|huw|ld|dq|udq|hrsw)|v?p(?:max|min)[su][bwd]|v?pmov(?:mskb|[sz]x(?:bw|bd|bq|wd|wq|dq))|v?punpck[hl](?:bw|wd|dq|qdq)|v?packu?ss(?:wb|dw)|v?pshuf(?:b|d|hw|lw|w)|v?p(?:abs[bwd]|avg[bw]|sadbw|maddwd|maddubsw|alignr|test|extr[bwdq]|insr[bwdq]|blend(?:w|vb|d)|h(?:add|sub)(?:w|d|sw)|sign[bwd]|minposuw|cmp[ei]str[im])|v?mov(?:d|q|dqa|dqu|ntdqa?|ddup|shdup|sldup|dq2q|q2dq)|v?(?:lddqu|ldmxcsr|stmxcsr|maskmovq|maskmovdqu|extractps|insertps)|v?aes(?:enc|enclast|dec|declast|imc|keygenassist)|v?pclmulqdq|sha(?:1|256)\\w+|v(?:broadcast(?:ss|sd|f128|i128)|pbroadcast[bwdq]|insert[fi]128|extract[fi]128|perm(?:ilps|ilpd|2f128|2i128|d|q|ps|pd)|zeroupper|zeroall|maskmov(?:ps|pd)|pmaskmov[dq]|gather[dq](?:ps|pd)|pgather[dq][dq]|fn?m(?:add|sub)(?:132|213|231)(?:ps|pd|ss|sd)|fm(?:addsub|subadd)(?:132|213|231)(?:ps|pd)|cvtph2ps|cvtps2ph|ps(?:ll|rl)v[dq]|psravd))(?![\\w.?@$!])",
+      "name": "keyword.other.instruction.fasm"
+    },
+    "operator-words": {
+      "match": "(?i)(?<![\\w.?@$!])(?:mod|rva|plt|eqtype|eq|relativeto|defined|used|as|at|from)(?![\\w.?@$!])",
+      "name": "keyword.operator.word.fasm"
+    },
+    "operators": {
+      "match": "[+\\-*/<>=&|~#`\\\\]",
+      "name": "keyword.operator.fasm"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.fasm"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.definition.memory.fasm"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.fasm"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.fasm"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.fasm"
+        }
+      ]
+    }
+  }
+}
