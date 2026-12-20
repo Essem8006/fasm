@@ -1,6 +1,6 @@
 # fasm README
 
-This is the README for your extension "fasm". After writing up a brief description, we recommend including the following sections.
+I have edited the readme
 
 ## Features
 

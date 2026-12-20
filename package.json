@@ -3,6 +3,7 @@
   "displayName": "fasm",
   "description": "Highlighting and autocompletion suggestions for the fasm programming language.",
   "version": "0.0.1",
+  "publisher": "SamMain",
   "engines": {
     "vscode": "^1.150.0"
   },
