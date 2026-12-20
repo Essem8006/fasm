@@ -4,6 +4,7 @@
   "description": "Highlighting and autocompletion suggestions for the fasm programming language.",
   "version": "0.0.1",
   "publisher": "SamMain",
+  "repository": {"type": "git", "url": "https://github.com/essem8006/fasm.git"},
   "engines": {
     "vscode": "^1.150.0"
   },
