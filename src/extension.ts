@@ -3,10 +3,9 @@ import * as path from 'path';
 import { IncludeResolver, ResolverOptions } from './includeResolver';
 import { SymbolIndex } from './symbolIndex';
 import { FasmSemanticTokensProvider, legend } from './semanticTokens';
+import { RegisterHoverProvider } from './registerHover';
 
 export function activate(context: vscode.ExtensionContext): void {
-	console.log('Congratulations, your extension "fasm" is now active!');
-
 	const resolver = new IncludeResolver(readResolverOptions());
 	const index = new SymbolIndex(resolver);
 	const diagnostics = vscode.languages.createDiagnosticCollection('fasm');
@@ -32,6 +31,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		provider,
 		watcher,
 		vscode.languages.registerDocumentSemanticTokensProvider({ language: 'fasm' }, provider, legend),
+		vscode.languages.registerHoverProvider({ language: 'fasm' }, new RegisterHoverProvider()),
 		watcher.onDidChange(onFileChanged),
 		watcher.onDidCreate(onFileChanged),
 		watcher.onDidDelete(onFileChanged),

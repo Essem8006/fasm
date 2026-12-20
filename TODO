@@ -1,10 +1,3 @@
-Review package.json
-
-TextMate grammar (baseline highlighting). This colors comments (;), strings, numbers, registers, instructions, and directives like macro, struc, include, equ, format, section. It works instantly and also covers files that haven't been analyzed yet.
-Semantic tokens provider (include-aware highlighting). This is the code that solves your actual problem. When a document opens or changes, it scans the file for include '...' lines, resolves each path (relative to the current file, then the directories in the INCLUDE environment variable, which is how fasm itself finds things like win32ax.inc), and recursively reads those files. It collects every macro name and struc name definition. Then it marks every use of those names in the current document with the built-in macro semantic token type, which themes already know how to color. Semantic tokens are layered on top of the TextMate colors, so the two work together.
-Completion provider (later). This reuses the same symbol index from step 2 to suggest macro names, labels, and constants. If the project grows (go-to-definition, hover showing macro parameters, diagnostics), you can move the analysis into a language server using vscode-languageclient. Keeping the "scan includes and build a symbol table" logic in its own module from the start makes that move easy.
-
-
 ANYONE IN THE ANIMAL COSTUMES SHOULD BE IN THEM BEFORE THE NATIVITY
 
-The same extension works in both, so nothing in the code needs to differ. The only difference is publishing. VS Code uses the Microsoft Marketplace (vsce publish), while VSCodium uses Open VSX (npx ovsx publish). For local use in either one, run npx @vscode/vsce package to get a .vsix file and install it through "Install from VSIX…" in the Extensions view.
+Hover over ds and explainer of what it is
